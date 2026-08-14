@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Christian Neusser, Bewerbung W2 Organisation, Personal und Unternehmensführung, Hochschule Aalen</title>
+  <style>
+    :root {
+      --navy: #1A3A5C;
+      --teal: #0D7EA0;
+      --gold: #E8A020;
+      --magenta:#A8208A;
+      --light: #F4F7FA;
+      --text: #2C2C2C;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; line-height: 1.7; color: var(--text); background: var(--white); }
+    nav { position: fixed; top: 0; left: 0; right: 0; background: var(--navy); z-index: 1000; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 60px; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    .nav-logo { color: var(--white); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.03em; }
+    .nav-logo span { color: var(--gold); }
+    .hamburger { display: flex; flex-direction: column; justify-content: space-between; width: 26px; height: 20px; cursor: pointer; }
+    .hamburger span { display: block; height: 3px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,8px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-8px); }
+    .nav-menu { display: none; position: fixed; top: 60px; left: 0; right: 0; background: var(--navy); flex-direction: column; padding: 1rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    .nav-menu.open { display: flex; }
+    .nav-menu a { color: var(--white); text-decoration: none; padding: 0.75rem 2rem; font-size: 0.95rem; border-left: 3px solid transparent; transition: all 0.2s; }
+    .nav-menu a:hover { background: rgba(255,255,255,0.08); border-left-color: var(--gold); color: var(--gold); }
+    main { padding-top: 60px; }
+    section { padding: 4.5rem 1.5rem; }
+    section:nth-child(even) { background: var(--light); }
+    .container { max-width: 960px; margin: 0 auto; }
+    h2.section-title { font-size: 1.75rem; color: var(--navy); margin-bottom: 0.4rem; font-weight: 700; }
+    .section-bar { width: 60px; height: 4px; background: var(--gold); margin-bottom: 2.5rem; border-radius: 2px; }
+    h3 { color: var(--teal); font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+    #hero { background: linear-gradient(135deg, var(--navy) 0%, #0f2540 60%, var(--magenta) 100%); color: var(--white); padding: 6rem 1.5rem 5rem; text-align: center; }
+    #hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    #hero .subtitle { font-size: 1.15rem; color: var(--gold); font-weight: 600; margin-bottom: 1rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    #hero .tagline { font-size: 1rem; color: rgba(255,255,255,0.80); max-width: 720px; margin: 0 auto 2rem; }
+    .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+    .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: var(--white); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    .badge.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+    .badge.magenta { background: var(--magenta); border-color: var(--magenta); color: var(--white); }
+    .cta-btn { display: inline-block; margin-top: 2rem; background: var(--gold); color: var(--navy); font-weight: 700; padding: 0.75rem 2rem; border-radius: 4px; text-decoration: none; font-size: 0.95rem; letter-spacing: 0.03em; transition: opacity 0.2s; }
+    .cta-btn:hover { opacity: 0.88; }
+
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    @media (max-width: 680px) { .profile-grid { grid-template-columns: 1fr; } }
+    .profile-card { background: var(--white); border-top: 4px solid var(--teal); padding: 1.5rem; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .profile-card .icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .profile-card h4 { color: var(--navy); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+    .profile-card p { font-size: 0.92rem; color: #444; }
+
+    .criteria-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1rem; font-size: 0.88rem; }
+    .criteria-table th { background: var(--navy); color: var(--white); text-align: left; padding: 0.8rem 1rem; font-weight: 700; font-size: 0.85rem; }
+    .criteria-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #eee; vertical-align: top; }
+    .criteria-table tr:last-child td { border-bottom: none; }
+    .criteria-table .type { font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 10px; }
+    .type.muss { background: #DDF3E2; color: #2F7D32; }
+    .type.soll { background: #FFF3D9; color: #8a5a00; }
+    .status-full { color: #2F7D32; font-weight: 700; }
+    .status-part { color: #b07800; font-weight: 700; }
+
+    .acad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .acad-grid { grid-template-columns: 1fr; } }
+    .acad-card { border-left: 4px solid var(--gold); padding: 1rem 1.25rem; background: var(--white); border-radius: 0 4px 4px 0; box-shadow: 0 1px 5px rgba(0,0,0,0.06); }
+    .acad-card .degree { font-weight: 700; color: var(--navy); font-size: 1rem; }
+    .acad-card .inst { color: var(--teal); font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .acad-card .years { display: inline-block; background: var(--navy); color: var(--white); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 12px; font-weight: 600; margin-bottom: 0.4rem; }
+    .acad-card .note { font-size: 0.85rem; color: #555; font-style: italic; }
+
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--teal), var(--navy)); border-radius: 2px; }
+    .tl-item { position: relative; margin-bottom: 2rem; padding-left: 1.5rem; }
+    .tl-item::before { content: ''; position: absolute; left: -2.15rem; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--teal); }
+    .tl-date { font-size: 0.82rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+    .tl-title { font-size: 1.02rem; font-weight: 700; color: var(--navy); margin-bottom: 0.1rem; }
+    .tl-org { font-size: 0.9rem; color: var(--teal); font-weight: 600; margin-bottom: 0.4rem; }
+    .tl-body { font-size: 0.88rem; color: #555; }
+    .tl-body strong { color: var(--navy); }
+
+    .teach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .teach-card { background: var(--white); border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border-top: 4px solid var(--teal); }
+    .teach-card .tc-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .teach-card h4 { color: var(--navy); font-size: 1rem; margin-bottom: 0.5rem; }
+    .teach-card p { font-size: 0.88rem; color: #555; }
+
+    .research-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    @media (max-width: 800px) { .research-grid { grid-template-columns: 1fr; } }
+    .research-card { background: var(--white); border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .research-card h4 { color: var(--navy); margin-bottom: 0.6rem; font-size: 1rem; }
+    .research-card .rline { display: inline-block; background: var(--magenta); color: white; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .research-card ul { padding-left: 1.2rem; font-size: 0.88rem; color: #555; }
+    .research-card ul li { margin-bottom: 0.3rem; }
+    .journal-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .j-pill { background: var(--navy); color: white; padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+    .pub-list { margin-top: 1.5rem; }
+    .pub-item { padding: 1.2rem 1.5rem; margin-bottom: 1rem; background: var(--white); border-left: 4px solid var(--teal); border-radius: 0 4px 4px 0; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+    .pub-item.forthcoming { border-left-color: var(--gold); }
+    .pub-item.review { border-left-color: #aaa; }
+    .pub-status { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.6rem; border-radius: 10px; margin-bottom: 0.5rem; }
+    .pub-status.published { background: #e0f4ea; color: #1a7a3e; }
+    .pub-status.forthcoming { background: #fff3dc; color: #8a5a00; }
+    .pub-status.review { background: #f0f0f0; color: #666; }
+    .pub-ref { font-size: 0.9rem; color: #333; line-height: 1.6; }
+
+    /* Dissertation MSTM Deep-Dive */
+    .diss-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; align-items: start; margin-top: 1.5rem; }
+    @media (max-width: 720px) { .diss-grid { grid-template-columns: 1fr; } }
+    .diss-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-box { background: var(--navy); color: var(--white); padding: 1.25rem; border-radius: 6px; text-align: center; }
+    .stat-box .num { font-size: 2rem; font-weight: 800; color: var(--gold); display: block; }
+    .stat-box .lbl { font-size: 0.8rem; opacity: 0.85; }
+    .framework-box { background: linear-gradient(135deg, var(--navy), #0f2540); color: white; padding: 2rem; border-radius: 8px; text-align: center; }
+    .framework-box .fw-title { font-size: 1.3rem; font-weight: 800; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .framework-box .fw-sub { font-size: 0.8rem; opacity: 0.75; margin-bottom: 1.5rem; }
+    .mstm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .mstm-cell { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20); padding: 0.75rem; border-radius: 4px; }
+    .mstm-cell .letter { font-size: 1.4rem; font-weight: 800; color: var(--gold); display: block; }
+    .mstm-cell .word { font-size: 0.78rem; opacity: 0.85; }
+    .phase-flow { display: flex; align-items: stretch; gap: 0; margin-top: 1.5rem; flex-wrap: wrap; }
+    .phase-item { flex: 1; min-width: 100px; background: var(--navy); color: white; padding: 1rem 0.75rem; text-align: center; position: relative; font-size: 0.8rem; }
+    .phase-item:not(:last-child)::after { content: '▶'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 1rem; z-index: 2; }
+    .phase-item .phase-num { display: block; font-size: 0.65rem; color: var(--gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .phase-item .phase-name { display: block; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.25rem; }
+    .phase-item .phase-desc { font-size: 0.72rem; opacity: 0.85; line-height: 1.4; }
+    .phase-item.phase-end { background: var(--magenta); }
+    @media (max-width: 640px) { .phase-flow { flex-direction: column; } .phase-item:not(:last-child)::after { content: '▼'; right: auto; left: 50%; bottom: -12px; top: auto; transform: translateX(-50%); } }
+    .relevance-box { background: var(--magenta); color: white; border-radius: 8px; padding: 1.5rem; margin-top: 2rem; }
+    .relevance-box h4 { color: white; margin-bottom: 0.5rem; }
+    .relevance-box p { font-size: 0.9rem; opacity: 0.95; }
+
+    #kontakt { background: var(--navy); color: var(--white); }
+    #kontakt h2.section-title { color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon { background: var(--gold); color: var(--navy); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; font-weight: 700; }
+    .contact-item a { color: var(--gold); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-item p { font-size: 0.9rem; opacity: 0.85; }
+    footer { background: #0d1e30; color: rgba(255,255,255,0.5); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+    blockquote.intro { border-left: 4px solid var(--gold); padding: 1rem 1.5rem; margin: 1.5rem 0; background: var(--white); font-style: italic; font-size: 1.05rem; color: var(--navy); border-radius: 0 4px 4px 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. <span>Christian Neusser</span></div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <div class="nav-menu" id="navMenu">
+    <a href="#profil"        onclick="closeMenu()">Profil</a>
+    <a href="#anforderungen" onclick="closeMenu()">Anforderungsprofil</a>
+    <a href="#lebenslauf"    onclick="closeMenu()">Lebenslauf</a>
+    <a href="#lehre"         onclick="closeMenu()">Lehrkonzept</a>
+    <a href="#forschung"     onclick="closeMenu()">Forschungsagenda</a>
+    <a href="#publikationen" onclick="closeMenu()">Publikationen</a>
+    <a href="#dissertation"  onclick="closeMenu()">Dissertation MSTM</a>
+    <a href="#kontakt"       onclick="closeMenu()">Kontakt</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-badges">
+      <span class="badge gold">Bewerbung W2, Frist 16.08.2026</span>
+    </div>
+    <h1>Dr. Christian Neusser</h1>
+    <p class="subtitle">DBA, MBA, MSc, Dipl.-Betriebswirt (FH)</p>
+    <p class="tagline">
+      Bewerbung auf die W2-Professur „Organisation, Personal und Unternehmensführung“
+      an der Hochschule Aalen, Fakultät Wirtschaft und Gesundheit, Studiengang Wirtschaftsingenieurwesen.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">DBA Straight Pass Henley</span>
+      <span class="badge">seit 2004 DHBW WiIng Lehre</span>
+      <span class="badge">25+ Jahre C-Level</span>
+      <span class="badge magenta">MSTM-Framework (Neusser, 2026)</span>
+    </div>
+    <a href="#profil" class="cta-btn">Zur Bewerbung</a>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="container">
+    <h2 class="section-title">Profil</h2>
+    <div class="section-bar"></div>
+    <blockquote class="intro">
+      „Seit 2004 lehre ich Betriebswirtschaftslehre für angehende Wirtschaftsingenieurinnen und Wirtschaftsingenieure.
+      Seit 2005 führe ich zeitgleich Unternehmen im Mittelstand. Diese Doppelbiografie ist die Denomination
+      Organisation, Personal und Unternehmensführung im Wirtschaftsingenieurwesen an der Hochschule Aalen.“
+    </blockquote>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <div class="icon">🎓</div>
+        <h4>Wissenschaftliche Tiefe</h4>
+        <p>DBA Straight Pass (Henley Business School, University of Reading, 01/2026), MSc Business Management Research, Executive MBA (Leadership and General Management), Habilitationsanbindung Universität Siegen. Entwicklung des MSTM-Frameworks.</p>
+      </div>
+      <div class="profile-card">
+        <div class="icon">🏭</div>
+        <h4>25+ Jahre Führungspraxis</h4>
+        <p>Alleingeschäftsführer Phalanx GmbH seit 2010. CRO/CFO/CEO in Maschinenbau, HVAC, Konsumgüter, Textil, IT/Telko, ÖPNV, NGO. Personalführungsverantwortung bis 1.500 Mitarbeitende. Advisory Boards und Business Angel.</p>
+      </div>
+      <div class="profile-card">
+        <div class="icon">📚</div>
+        <h4>22+ Jahre Hochschullehre</h4>
+        <p>Seit 2004 DHBW Stuttgart im Studiengang Wirtschaftsingenieurwesen (Rechnungswesen, Controlling, Unternehmensführung, TOPSIM-Planspiel). DHBW CAS Heilbronn Master. Henley Business School DBA-Betreuung. IU, FAU, Uni Siegen, Uni Witten/Herdecke.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="anforderungen">
+  <div class="container">
+    <h2 class="section-title">Anforderungsprofil: Passung im Überblick</h2>
+    <div class="section-bar"></div>
+    <p>Die folgende Tabelle spiegelt die Muss- und Soll-Kriterien der Ausschreibung 1:1 wider und ordnet jedem Kriterium den konkreten Beleg aus meinem Profil zu.</p>
+    <table class="criteria-table">
+      <thead>
+        <tr><th>Kriterium</th><th>Typ</th><th>Beleg</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Einschlägiges Studium (BWL, Psychologie, WiIng)</td><td><span class="type muss">Muss</span></td><td>Dipl.-Betriebswirt (FH) Nürnberg 2005, Schwerpunkte Rechnungswesen/Controlling/Steuern; EMBA Henley Leadership and General Management</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Promotion für Fachgebiet relevant</td><td><span class="type muss">Muss</span></td><td>DBA Henley „Governance und Leadership in Familien-KMU“ (MSTM), Straight Pass 01/2026</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Mind. 5 Jahre Berufspraxis, davon 3 außerhalb Hochschule</td><td><span class="type muss">Muss</span></td><td>25+ Jahre, davon &gt; 20 außerhalb Hochschule (§ 47 LHG BW erfüllt)</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Anwendung moderner Managementkonzepte in der Praxis</td><td><span class="type muss">Muss</span></td><td>C-Level in Industrie, Beratung, Sanierung; Groupe Atlantic 1.500 MA, Riedel 2.000 MA, Küchenquelle 300 MA</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Pädagogisch-didaktische Eignung</td><td><span class="type muss">Muss</span></td><td>22 Jahre DHBW Stuttgart WiIng, plus DHBW CAS Heilbronn, Henley, IU, FAU, Siegen, Witten/Herdecke</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Deutsch + Englisch, deutsche und englische Lehre</td><td><span class="type muss">Muss</span></td><td>Deutsch Muttersprache; DBA/MSc/EMBA vollständig auf Englisch; englischsprachige Lehre an Henley und IU</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Bereitschaft studiengangsübergreifend zu lehren</td><td><span class="type muss">Muss</span></td><td>22 Jahre Grundlagenlehre BWL im WiIng-Studiengang der DHBW</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Interaktive und moderne Lehrformate (Online, Hybrid)</td><td><span class="type soll">Soll</span></td><td>TOPSIM DHBW, IU Online-Bachelor, Henley Blended, Case-Format, KI-Tools in Lehre</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Publikationen in Management-Fachzeitschriften</td><td><span class="type soll">Soll</span></td><td>1 erschienen (JFBS, ABS 2), 2 forthcoming (Elgar, ZfKE), 3 under review (ETP ABS 4, FBR ABS 3, JFBS), 9 Working Papers</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Drittmittelakquise und Leitung Forschungsprojekte</td><td><span class="type soll">Soll</span></td><td>Bislang keine Einwerbung als PI; klarer Fahrplan im Forschungskonzept (DFG, ZIM, EU Horizon, Stiftung Familienunternehmen)</td><td class="status-part">In Aufbau</td></tr>
+        <tr><td>Auslandserfahrung</td><td><span class="type soll">Soll</span></td><td>5 Jahre UK (Henley/Reading), Mandate in FR, PL, AT, RO, US, HU, CN</td><td class="status-full">Erfüllt</td></tr>
+        <tr><td>Forschungsprofil zu Orga/Arbeitsgestaltung, KI-HR, Management disruptiv</td><td><span class="type soll">Soll</span></td><td>MSTM-Framework als Governance-Modell für disruptive Kontexte, KI-HR als Aufbaufeld (Linie B im Forschungskonzept)</td><td class="status-full">Erfüllt (in Aufbau: KI-HR)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="lebenslauf">
+  <div class="container">
+    <h2 class="section-title">Lebenslauf</h2>
+    <div class="section-bar"></div>
+
+    <h3 style="margin-bottom:1rem;">Akademische Qualifikationen</h3>
+    <div class="acad-grid">
+      <div class="acad-card">
+        <span class="years">04/2021 bis 01/2026</span>
+        <div class="degree">Doctor of Business Administration (DBA)</div>
+        <div class="inst">Henley Business School, University of Reading, UK</div>
+        <p class="note">„Navigating External Succession in German Mittelstand Family-Owned Manufacturing Companies“. <strong>Straight Pass</strong>. MSTM-Framework.</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">seit 2026</span>
+        <div class="degree">Habilitationsanbindung (Wiss. MA 50 %)</div>
+        <div class="inst">Universität Siegen, Lehrstuhl FBEO, Prof. Sascha Kraus</div>
+        <p class="note">Kumulative Habilitation zu Governance und Nachfolge in Familien-KMU.</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">10/2018 bis 04/2021</span>
+        <div class="degree">MSc Business Management Research (Merit)</div>
+        <div class="inst">Henley Business School, University of Reading, UK</div>
+        <p class="note">Methodischer Fokus: qualitative und quantitative Sozialforschung.</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">04/2014 bis 09/2017</span>
+        <div class="degree">Executive MBA (Merit)</div>
+        <div class="inst">Henley Business School, University of Reading, UK</div>
+        <p class="note">Leadership and General Management.</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">10/2001 bis 06/2005</span>
+        <div class="degree">Diplom-Betriebswirt (FH), Note 2,5</div>
+        <div class="inst">Georg-Simon-Ohm Fachhochschule, Nürnberg</div>
+        <p class="note">Schwerpunkte Rechnungswesen, Controlling, Steuern.</p>
+      </div>
+      <div class="acad-card">
+        <span class="years">10/1997 bis 06/2002</span>
+        <div class="degree">Rechtswissenschaften (Diplom-Jurist)</div>
+        <div class="inst">FernUniversität Hagen</div>
+        <p class="note">Schwerpunkte Wirtschafts- und Gesellschaftsrecht.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:3rem; margin-bottom:1.5rem;">Führungspraxis: Auswahl</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">seit 05/2010</div>
+        <div class="tl-title">Alleingeschäftsführer</div>
+        <div class="tl-org">Phalanx GmbH, Nürnberg (Beratung und Beteiligung)</div>
+        <div class="tl-body">Seit 2017 Beteiligungsgesellschaft mit 13 Minderheitsbeteiligungen und Beratung im Mittelstand: Transformation, Digitalisierung, Nachfolge, Restrukturierung.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">11/2024 bis 08/2025</div>
+        <div class="tl-title">CRO und Managing Director HVAC</div>
+        <div class="tl-org">Groupe Atlantic S.A., Paris (2,8 Mrd. Euro, 13.000 MA)</div>
+        <div class="tl-body">Restrukturierung von 5 Werken in 5 Ländern, konzernweites PMO. <strong>Personalverantwortung 1.500 MA, Budget 100 Mio. Euro.</strong></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">01/2024 bis 12/2024</div>
+        <div class="tl-title">Chief Restructuring Officer</div>
+        <div class="tl-org">Oerlikon AG, Pfäffikon (1,5 Mrd. Euro, 23.000 MA)</div>
+        <div class="tl-body">Schließung 5 deutscher Produktionsstandorte, Neuordnung Passivseite, PMO-Aufbau.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">08/2023 bis 04/2024</div>
+        <div class="tl-title">Chief Restructuring Officer</div>
+        <div class="tl-org">V. Fraas GmbH, Helmbrechts (Textil, 80 Mio. Euro, 400 MA)</div>
+        <div class="tl-body">IDW S11 und S6, sozialverträgliche Schließung der deutschen Produktion, Sanierungstarifvertrag, Neuschnitt Aufbau- und Ablauforganisation.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">10/2020 bis 09/2022</div>
+        <div class="tl-title">Managing Director und CRO</div>
+        <div class="tl-org">Küchenquelle / Islands Labs / Home Furniture Group, Nürnberg &amp; Berlin (120 Mio. Euro, 300 MA)</div>
+        <div class="tl-body"><strong>Vollständige Digital-Transformation</strong>, Sparprogramm 46 Mio. Euro, Sanierungstarifverträge, automatisierter Rechnungsworkflow, Power-BI-Reporting.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">07/2019 bis 04/2020</div>
+        <div class="tl-title">Projektleiter Konzernstrategie Bus</div>
+        <div class="tl-org">DB Regio AG, Frankfurt (8,7 Mrd. Euro, 35.600 MA)</div>
+        <div class="tl-body">Programmmodul „Starke Organisation, LTOM“, Target Operating Model, Standardprozessmodell, neues Organisations- und Führungsmodell DB Regio Bus.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">01/2017 bis 08/2017</div>
+        <div class="tl-title">CFO Riedel / CEO Nachtmann</div>
+        <div class="tl-org">Riedel Glas / Nachtmann Gruppe (350 Mio. Euro, 2.000 MA, familiengeführt)</div>
+        <div class="tl-body">Refinanzierung WC-Linien &gt; 20 Mio. Euro, Sanierungstarifvertrag, Begleitung Generationenwechsel Riedel.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">05/2005 bis 12/2016</div>
+        <div class="tl-title">Kaufmännischer Geschäftsführer (CFO/CRO)</div>
+        <div class="tl-org">FATH Group, Spalt / Orlando / Budapest / Shanghai (Maschinenbau, familiengeführt, 60 Mio. Euro, 300 MA)</div>
+        <div class="tl-body"><strong>12 Jahre Geschäftsführungsverantwortung.</strong> Aufbau Konzernstrukturen, internationale Standorte USA/China/Ungarn, SAP-Einführung, Lean, Rekapitalisierung 7 Mio. Euro.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:3rem; margin-bottom:1rem;">Lehr- und Trainertätigkeit</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">seit 10/2004</div>
+        <div class="tl-title">Lehrbeauftragter Wirtschaftsingenieurwesen (Bachelor)</div>
+        <div class="tl-org">Duale Hochschule Baden-Württemberg (DHBW), Stuttgart</div>
+        <div class="tl-body"><strong>22 Jahre ununterbrochen.</strong> Finanz- und Rechnungswesen, Kostenrechnung, Controlling, Unternehmensführung, TOPSIM-Planspiel, Verhandlungsführung.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 04/2019</div>
+        <div class="tl-title">Lehrbeauftragter Master Technik-Management</div>
+        <div class="tl-org">DHBW CAS, Heilbronn</div>
+        <div class="tl-body">Wertorientierte Unternehmensführung im Master Corporate Leadership Technik.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 04/2023</div>
+        <div class="tl-title">Associate / Visiting Lecturer</div>
+        <div class="tl-org">Henley Business School, University of Reading, UK</div>
+        <div class="tl-body">DBA-Betreuung, Leadership and Change, Succession Studies (Lehre auf Englisch).</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 01/2026</div>
+        <div class="tl-title">Lehrbeauftragter (Bachelor, online)</div>
+        <div class="tl-org">IU Internationale Hochschule</div>
+        <div class="tl-body">Buchführung, Unternehmensbewertung, Personal- und Unternehmensführung.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 2025</div>
+        <div class="tl-title">Gastdozent</div>
+        <div class="tl-org">Universität Siegen und Universität Witten/Herdecke</div>
+        <div class="tl-body">Unternehmensnachfolge, Organizational Ecology.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">10/2005 bis 09/2021</div>
+        <div class="tl-title">Dozent (Bachelor und Master)</div>
+        <div class="tl-org">Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)</div>
+        <div class="tl-body">Projektmanagement, Business Planning, Entrepreneurship.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">seit 06/2010</div>
+        <div class="tl-title">Projektmanagement-Trainer und -Coach</div>
+        <div class="tl-org">Ottmann &amp; Partner GmbH, Nürnberg</div>
+        <div class="tl-body">Über 100 Seminare, mehr als 1.000 zertifizierte Teilnehmer (GPM/IPMA, PMI, IAPM).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lehre">
+  <div class="container">
+    <h2 class="section-title">Lehrkonzept: Denomination trifft Praxis</h2>
+    <div class="section-bar"></div>
+    <p style="margin-bottom:1rem;">
+      Meine Lehrphilosophie ruht auf drei Säulen: Constructive Alignment (Biggs und Tang), Erfahrungsbasiertes Lernen (Kolb, Revans) und Situated Learning (Lave und Wenger).
+      Die Module docken an das Modulhandbuch Wirtschaftsingenieurwesen und den Studienbereich Technologie und Wirtschaft an.
+    </p>
+    <div class="teach-grid">
+      <div class="teach-card"><div class="tc-icon">🏛️</div><h4>Unternehmensorganisation</h4><p>Aufbau- und Ablauforganisation, Organisationsformen, agile Netzwerke, Restrukturierung. Studierende entwerfen Redesign-Vorschläge.</p></div>
+      <div class="teach-card"><div class="tc-icon">👥</div><h4>Personalführung</h4><p>Führungstheorien, situative und transformationale Führung, Teamdynamik, HR-Prozesse, Coaching-Elemente aus Henley PGCert.</p></div>
+      <div class="teach-card"><div class="tc-icon">🧭</div><h4>Unternehmensführung und Strategie</h4><p>Strategieprozess, Corporate Governance, Change- und Transformation-Management, wertorientierte Steuerung, simulierte Aufsichtsratssitzung.</p></div>
+      <div class="teach-card"><div class="tc-icon">📈</div><h4>Grundlagen der BWL</h4><p>BWL-Grundlagen für Ingenieurinnen und Ingenieure, mit Bezug zu Produktions- und Investitionsentscheidungen.</p></div>
+      <div class="teach-card"><div class="tc-icon">🎲</div><h4>TOPSIM Planspiel</h4><p>Interdisziplinäres Planspiel über sechs Perioden. Bewährt in 20+ Jahren DHBW-Praxis.</p></div>
+      <div class="teach-card"><div class="tc-icon">🤖</div><h4>Digital Leadership &amp; KI in HR</h4><p>KI in Personalauswahl, Personalentwicklung, Führungsunterstützung; Ethik, Bias, EU AI Act. Englischsprachig möglich.</p></div>
+      <div class="teach-card"><div class="tc-icon">🔧</div><h4>Change und Restrukturierung</h4><p>Sanierung, IDW S6, Verhandlungsführung, Sozialpläne. Eigene anonymisierte Praxisfälle (V. Fraas, Küchenquelle, Groupe Atlantic).</p></div>
+      <div class="teach-card"><div class="tc-icon">🌍</div><h4>Cross-Cultural Leadership</h4><p>Englischsprachiges Wahlmodul für Erasmus-Incomings, gestützt auf Erfahrung in FR, PL, AT, RO, US, HU, CN.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="forschung">
+  <div class="container">
+    <h2 class="section-title">Forschungsagenda: drei Linien</h2>
+    <div class="section-bar"></div>
+    <p style="margin-bottom:1.5rem;">
+      Drei aufeinander aufbauende Linien für die ersten fünf Jahre, mit klarem Anschluss an die Ausschreibung und an das MSTM-Framework meiner DBA-Dissertation.
+    </p>
+    <div class="research-grid">
+      <div class="research-card">
+        <span class="rline">Linie A</span>
+        <h4>Organisationsentwicklung und Arbeitsgestaltung im Digitalen</h4>
+        <ul>
+          <li>Governance-Muster erfolgreicher Digital-Transformationen im Mittelstand</li>
+          <li>Aufbauorganisation beim Übergang zu Plattform-Strukturen</li>
+          <li>Rolle von Beiräten (Anschluss an meine drei realen Beiratsmandate)</li>
+          <li>Ziel-Journals: Organization Studies, Long Range Planning, ZfB</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <span class="rline">Linie B</span>
+        <h4>Angewandte KI in Personalentwicklung und Personalführung</h4>
+        <ul>
+          <li>Vertrauens- und Legitimitätsmuster bei KI in HR-Prozessen</li>
+          <li>Rolle der Führungskraft im Zeitalter generativer KI</li>
+          <li>Data Governance, EU AI Act, Betriebsrat-Beteiligung</li>
+          <li>Ziel-Journals: HRM Journal, IJHRM, Personnel Review, ZfP</li>
+        </ul>
+      </div>
+      <div class="research-card">
+        <span class="rline">Linie C</span>
+        <h4>Management in disruptiven Kontexten (MSTM)</h4>
+        <ul>
+          <li>Fortsetzung MSTM-Framework als Governance-Modell</li>
+          <li>Führung im insolvenznahen Kontext (IDW S6)</li>
+          <li>Weibliche Nachfolgerinnen und Innovation in Familien-KMU</li>
+          <li>Ziel-Journals: ETP, FBR, JFBS, JMS</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:2rem; margin-bottom:0.75rem;">Ziel-Journals</h3>
+    <div class="journal-pills">
+      <span class="j-pill">Entrepreneurship Theory &amp; Practice</span>
+      <span class="j-pill">Journal of Management Studies</span>
+      <span class="j-pill">Organization Studies</span>
+      <span class="j-pill">Family Business Review</span>
+      <span class="j-pill">Human Resource Management Journal</span>
+      <span class="j-pill">Personnel Review</span>
+      <span class="j-pill">ZfB, ZfP, ZfKE</span>
+    </div>
+    <div style="margin-top:2rem; background:var(--white); padding:1.5rem; border-radius:6px; box-shadow:0 1px 5px rgba(0,0,0,0.07);">
+      <h3>Drittmittelziel</h3>
+      <p style="font-size:0.9rem; margin-top:0.5rem;">
+        <strong>Kumuliert mindestens 800 T€ über die ersten 5 Jahre</strong>, davon mindestens die Hälfte als Konsortialmittel mit den technischen Fakultäten oder mit Partnern (Siegen, Henley, IHK Ostwürttemberg). Adressiert: <strong>FH-Personal</strong>, <strong>DFG Sachbeihilfe</strong>, <strong>ZIM</strong>, <strong>EU Horizon Europe</strong>, <strong>BMBF Zukunft der Arbeit</strong>, <strong>Stiftung Familienunternehmen</strong>, <strong>Baden-Württemberg Stiftung</strong>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="publikationen">
+  <div class="container">
+    <h2 class="section-title">Publikationen</h2>
+    <div class="section-bar"></div>
+    <p style="font-size:0.88rem; color:#666; margin-bottom:1.5rem;">Auswahl in APA 7. ORCID: <a href="https://orcid.org/0000-0001-6484-1421" target="_blank" style="color:var(--teal);">0000-0001-6484-1421</a></p>
+    <div class="pub-list">
+      <div class="pub-item">
+        <span class="pub-status published">Erschienen, ABS 2, Open Access</span>
+        <p class="pub-ref">Neusser, C. (2025). Ecological succession as a model for family business transitions. <em>Journal of Family Business Strategy.</em> https://doi.org/10.1016/j.jfbs.2025.100698</p>
+      </div>
+      <div class="pub-item">
+        <span class="pub-status published">Monographie</span>
+        <p class="pub-ref">Neusser, C. (2018). <em>Critical Success Factors in the Transition of German Family-owned Manufacturing SME Companies to External Management.</em> Verlag Dr. Kovač.</p>
+      </div>
+      <div class="pub-item">
+        <span class="pub-status published">Peer-Reviewed Article</span>
+        <p class="pub-ref">Brem, A., Kreusel, N., &amp; Neusser, C. (2008). Performance measurement in SMEs: Literature review and results from a German case study. <em>International Journal of Globalisation and Small Business, 2</em>(4), 411–427.</p>
+      </div>
+      <div class="pub-item forthcoming">
+        <span class="pub-status forthcoming">Forthcoming, Elgar</span>
+        <p class="pub-ref">Neusser, C., &amp; Belitski, M. (2026). Ecological Models in Family Business Succession. In Clauss et al. (Eds.), <em>Elgar Companion to Family Business and the UN SDGs.</em> Edward Elgar.</p>
+      </div>
+      <div class="pub-item forthcoming">
+        <span class="pub-status forthcoming">Forthcoming, ZfKE</span>
+        <p class="pub-ref">Neusser, C., &amp; Weller, M. (2026). Reframing Innovation: How Female Successors Redefine Risk, Time, and Impact in Family SMEs. <em>ZfKE.</em></p>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review, ABS 4</span>
+        <p class="pub-ref">Neusser, C., Vershinina, N., Mismetti, M., &amp; De Massis, A. (2026). Innovation Pathways in Family Firms. <em>Entrepreneurship Theory &amp; Practice.</em></p>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review, ABS 3</span>
+        <p class="pub-ref">Neusser, C., &amp; Belitski, M. (2026). Navigating Family Business Succession. <em>Family Business Review.</em></p>
+      </div>
+      <div class="pub-item review">
+        <span class="pub-status review">Under Review, ABS 2</span>
+        <p class="pub-ref">Neusser, C. (2026). Inward Theorizing Ecological Resilience. <em>Journal of Family Business Strategy.</em></p>
+      </div>
+    </div>
+    <p style="font-size:0.85rem; color:#777; margin-top:0.5rem; font-style:italic;">Weitere neun Working Papers (Ziel-Journals ETP, JMS, Strategic Organization, JFBS, FBR, BJM) auf Anfrage.</p>
+  </div>
+</section>
+
+<section id="dissertation">
+  <div class="container">
+    <h2 class="section-title">Dissertation und MSTM-Framework</h2>
+    <div class="section-bar"></div>
+    <p style="margin-bottom:1.5rem;">
+      <strong>Neusser, C. (2026).</strong> <em>Mechanisms, Structure, Trust &amp; Mandate: A Grounded Theory of External Succession Governance in German Family Manufacturing SMEs.</em>
+      DBA Dissertation, Henley Business School, University of Reading. <strong>Straight Pass.</strong>
+    </p>
+    <div class="diss-grid">
+      <div>
+        <h3>Design und Methode</h3>
+        <p style="font-size:0.92rem; margin:0.75rem 0;">Gioia-Methodik (Gioia et al., 2013), qualitative Inhaltsanalyse. Empirie: <strong>102 Interviews</strong> in <strong>42 Familien-KMU</strong>, davon 8 Fokus-Fallstudien und 34 Validierungsfälle. Vollständige ethische Freigabe der University of Reading.</p>
+        <h3 style="margin-top:1.5rem;">Fünf-Phasen-Modell externer Führungsübernahme</h3>
+        <div class="phase-flow">
+          <div class="phase-item"><span class="phase-num">Phase 1</span><span class="phase-name">Trigger</span><span class="phase-desc">Auslöser</span></div>
+          <div class="phase-item"><span class="phase-num">Phase 2</span><span class="phase-name">Selektion</span><span class="phase-desc">Auswahl &amp; Mandat</span></div>
+          <div class="phase-item"><span class="phase-num">Phase 3</span><span class="phase-name">Onboarding</span><span class="phase-desc">Rollenklärung</span></div>
+          <div class="phase-item"><span class="phase-num">Phase 4</span><span class="phase-name">Legitimation</span><span class="phase-desc">Autorität aufbauen</span></div>
+          <div class="phase-item phase-end"><span class="phase-num">Phase 5</span><span class="phase-name">Renewal / Exit</span><span class="phase-desc">Fortführung oder Übergabe</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="framework-box">
+          <div class="fw-title">MSTM</div>
+          <div class="fw-sub">Neusser (2026), Mechanisms, Structure, Trust, Mandate</div>
+          <div class="mstm-grid">
+            <div class="mstm-cell"><span class="letter">M</span><span class="word">Mechanisms</span></div>
+            <div class="mstm-cell"><span class="letter">S</span><span class="word">Structure</span></div>
+            <div class="mstm-cell"><span class="letter">T</span><span class="word">Trust</span></div>
+            <div class="mstm-cell"><span class="letter">M</span><span class="word">Mandate</span></div>
+          </div>
+        </div>
+        <div class="diss-stats" style="margin-top:1.5rem;">
+          <div class="stat-box"><span class="num">102</span><span class="lbl">Interviews</span></div>
+          <div class="stat-box"><span class="num">42</span><span class="lbl">Unternehmen</span></div>
+          <div class="stat-box"><span class="num">8</span><span class="lbl">Fokus-Fälle</span></div>
+          <div class="stat-box"><span class="num">6</span><span class="lbl">Propositionen (P1–P6)</span></div>
+          <div class="stat-box"><span class="num">16</span><span class="lbl">Archetypen</span></div>
+          <div class="stat-box"><span class="num">4</span><span class="lbl">Erfolgscluster</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relevance-box">
+      <h4>Relevanz für Organisation, Personal und Unternehmensführung</h4>
+      <p>MSTM beschreibt Führung nicht als individuelles Merkmal, sondern als Konfiguration aus formalen Governance-Mechanismen, institutioneller Struktur, Vertrauen und Mandat. Damit ist es unmittelbar anschlussfähig an die Denomination der Aalener Stelle. Für die Personalführungs-Module liefert das Framework ein präzises Vokabular, um Führungssituationen zu analysieren. Für die Organisationsentwicklung liefert es Kriterien für gelungenes Redesign in disruptiven Kontexten. Für die Unternehmensführung liefert es eine empirisch gedeckte Governance-Grammatik jenseits der klassischen Agency-Theorie.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <h2 class="section-title">Kontakt</h2>
+    <div class="section-bar"></div>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="contact-icon">@</div><div><strong style="color:var(--gold);">E-Mail</strong><p><a href="mailto:christian.neusser@me.com">christian.neusser@me.com</a></p></div></div>
+      <div class="contact-item"><div class="contact-icon">T</div><div><strong style="color:var(--gold);">Telefon</strong><p style="color:rgba(255,255,255,0.85);">0151 62 50 08 02</p></div></div>
+      <div class="contact-item"><div class="contact-icon">A</div><div><strong style="color:var(--gold);">Adresse</strong><p style="color:rgba(255,255,255,0.85);">Helene-Lange-Straße 28, 91056 Erlangen</p></div></div>
+      <div class="contact-item"><div class="contact-icon">O</div><div><strong style="color:var(--gold);">ORCID</strong><p><a href="https://orcid.org/0000-0001-6484-1421" target="_blank">0000-0001-6484-1421</a></p></div></div>
+      <div class="contact-item"><div class="contact-icon">W</div><div><strong style="color:var(--gold);">Website</strong><p><a href="https://www.christian-neusser.de" target="_blank">www.christian-neusser.de</a></p></div></div>
+      <div class="contact-item"><div class="contact-icon">✎</div><div><strong style="color:var(--gold);">Stellenausschreibung</strong><p style="color:rgba(255,255,255,0.85);">W2 Organisation, Personal, Unternehmensführung, Hochschule Aalen, Fakultät Wirtschaft und Gesundheit, Frist 16.08.2026, Ansprechpartner Prof. Dr. Ingmar Geiger</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Dr. Christian Neusser, DBA, MBA, MSc &nbsp;·&nbsp; Bewerbung W2 „Organisation, Personal und Unternehmensführung“, Hochschule Aalen &nbsp;·&nbsp; Frist 16.08.2026</p>
+  <p style="margin-top:0.5rem;">
+    <a href="mailto:christian.neusser@me.com">christian.neusser@me.com</a> &nbsp;·&nbsp;
+    ORCID <a href="https://orcid.org/0000-0001-6484-1421">0000-0001-6484-1421</a> &nbsp;·&nbsp;
+    <a href="https://www.christian-neusser.de">www.christian-neusser.de</a>
+  </p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('ham').classList.toggle('active');
+    document.getElementById('navMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('ham').classList.remove('active');
+    document.getElementById('navMenu').classList.remove('open');
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
